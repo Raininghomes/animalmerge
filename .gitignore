@@ -1,0 +1,5 @@
+.DS_Store
+.sisyphus/
+assets/animals/_backup*/
+assets/animals/**/_backup*/
+assets/animals/**/_backup*.png

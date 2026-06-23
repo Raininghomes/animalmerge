@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>开心合合：最美小动物</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="game-card" aria-label="开心合合：最美小动物 WebGL 小游戏">
+        <div class="topbar">
+          <div>
+            <h1>开心合合：最美小动物</h1>
+            <p class="tagline">合成相同的小动物，帮助小动物变得更美丽强壮！集齐规定数量的最美小动物即可过关。</p>
+          </div>
+          <button id="resetLeaderboardBtn" class="ghost-btn" type="button">重置图鉴</button>
+        </div>
+
+        <div id="startPanel" class="overlay-panel visible" role="dialog" aria-labelledby="startTitle">
+          <div class="panel-content">
+            <h2 id="startTitle">选择关卡开始</h2>
+            <div id="loadingBox" class="loading-box" aria-live="polite">
+              <div class="loading-row"><span>正在加载小动物素材</span><strong id="loadingText">0%</strong></div>
+              <div class="loading-track"><div id="loadingBar" class="loading-bar"></div></div>
+            </div>
+            <p class="rules-text">鼠标左右移动控制小动物释放位置，点击释放。<br>2个相同系列、相同等级的小动物会合成更高等级、更成熟的小动物。<br>收集到本关要求数量的最美、最成熟的小动物即可通关。</p>
+            <div id="levelSelect" class="level-select" aria-label="关卡选择"></div>
+            <button id="startBtn" class="primary-btn" type="button" disabled>加载中...</button>
+          </div>
+        </div>
+
+        <div class="hud" aria-live="polite">
+          <span>关卡：<strong id="levelName">第 1 关</strong></span>
+          <span>时间：<strong id="timer">00:00</strong></span>
+          <span>目标：<strong id="goalCount">0 / 1</strong></span>
+          <span>下一个：<strong id="nextFruitName">小鸡 Lv.1</strong></span>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="gameCanvas" width="720" height="760" aria-label="WebGL 游戏画面"></canvas>
+          <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
+          <div id="gameOverPanel" class="overlay-panel" role="dialog" aria-labelledby="gameOverTitle">
+            <div class="panel-content">
+              <h2 id="gameOverTitle">游戏结束</h2>
+              <p id="resultText">本局收集 0 / 1 个目标，用时 00:00。</p>
+              <div class="button-row">
+                <button id="restartBtn" class="primary-btn" type="button">重开本关</button>
+                <button id="nextLevelBtn" class="ghost-btn" type="button" hidden>下一关</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="side-panel" aria-label="闯关信息">
+          <section class="leaderboard" aria-labelledby="leaderboardTitle">
+            <div class="leaderboard-head">
+              <h2 id="leaderboardTitle">已解锁图鉴</h2>
+              <p>幼年体已经很完美了，不需要再……天啊！</p>
+            </div>
+            <div id="galleryList" class="gallery-list" aria-label="已解锁图鉴列表"></div>
+            <div id="galleryPreview" class="gallery-preview" hidden></div>
+          </section>
+
+          <section class="side-levels" aria-labelledby="sideLevelTitle">
+            <h2 id="sideLevelTitle">选择关卡</h2>
+            <div id="sideLevelSelect" class="side-level-select" aria-label="侧边关卡选择"></div>
+          </section>
+        </aside>
+      </section>
+    </main>
+    <script src="src/asset-manifest.js"></script>
+    <script src="src/main.js"></script>
+  </body>
+</html>
